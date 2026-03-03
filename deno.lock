@@ -11,8 +11,8 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
-        "npm:cloudinary@^2.9.0",
-        "npm:dotenv@^17.3.1"
+        "npm:cloudinary@^1.41.0",
+        "npm:dotenv@^16.3.1"
       ]
     }
   }

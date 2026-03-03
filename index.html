@@ -1,0 +1,166 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AJ Furnishing</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /* Modern "Gen Z" Styling */
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: #f8f9fa;
+        color: #212529;
+      }
+
+      #product-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+          box-shadow 0.3s ease;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #f0f0f0;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+      }
+
+      .card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .card-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem 0;
+        color: #1a1a1a;
+      }
+
+      .card p {
+        font-size: 1.1rem;
+        color: #666;
+        margin: 0;
+        font-weight: 600;
+      }
+
+      .admin-actions {
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #f0f0f0;
+      }
+
+      .admin-actions button {
+        padding: 0.75rem;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+      }
+
+      .admin-actions button:first-child {
+        background-color: #f1f3f5;
+        color: #495057;
+      }
+
+      .admin-actions button:first-child:hover {
+        background-color: #e9ecef;
+        color: #212529;
+      }
+
+      .admin-actions button:last-child {
+        background-color: #fff5f5;
+        color: #fa5252;
+      }
+
+      .admin-actions button:last-child:hover {
+        background-color: #ffe3e3;
+        color: #c92a2a;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header">
+      <img id="logo" src="images/Vamshi_logo.jpeg" alt="AJ Textiles Logo" />
+      <h1>AJ Textiles</h1>
+      <h6>
+        Address: C4MJ+7RR, <br />
+        Sai Nagar, Karimnagar, <br />
+        Telangana 505001<br />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          height="24px"
+          viewBox="0 -960 960 960"
+          width="24px"
+          fill="#1f1f1f"
+        >
+          <path
+            d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm228.5-611.5Q520-743 520-760t-11.5-28.5Q497-800 480-800t-28.5 11.5Q440-777 440-760t11.5 28.5Q463-720 480-720t28.5-11.5Z"
+          />
+        </svg>
+        <span class="phone-number">0878 226 5494</span><br />
+      </h6>
+    </div>
+    <div id="product-list"></div>
+
+    <div id="admin-modal" class="modal" style="display: none">
+      <div class="modal-content">
+        <h2>Admin Login</h2>
+        <input type="password" id="password" placeholder="Password" />
+        <div class="modal-actions">
+          <button id="login-btn">Login</button>
+          <button id="cancel-login-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-panel" style="display: none">
+      <h2>Admin Panel</h2>
+      <div id="add-product-form">
+        <h3>Add New Product</h3>
+        <input type="text" id="new-product-name" placeholder="Name" />
+        <input type="text" id="new-product-price" placeholder="Price" />
+        <input type="file" id="new-product-image" />
+        <button id="add-product-btn">Add Product</button>
+      </div>
+    </div>
+
+    <footer id="footer">
+      <button id="admin-btn"></button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

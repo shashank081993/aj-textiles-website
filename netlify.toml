@@ -1,0 +1,5 @@
+[build]
+  # This is the directory where your serverless functions are.
+  functions = "netlify/functions/"
+  # This is the directory that contains the public-facing files of your site.
+  publish = "/"
